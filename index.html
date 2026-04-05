@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelloJonathan | Personal Developer Lab</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23E3833C'/><text y='.75em' x='5' font-family='monospace' font-weight='bold' font-size='80' fill='white'>_</text></svg>"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .cursor-blink {
+        animation: blink 1s step-end infinite;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .hand-underline {
+        position: relative;
+        white-space: nowrap; /* Menjaga agar garis tidak pecah ke baris baru */
+      }
+
+      .hand-underline::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -15px; /* Jarak di bawah teks */
+        width: 100%;
+        height: 18px; /* Tinggi area garis */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 385 51' preserveAspectRatio='none'%3E%3Cpath d='M5 40C100 10 280 5 380 35' stroke='%23E3833C' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        z-index: -1;
+        opacity: 1;
+        filter: drop-shadow(0px 4px 4px rgba(227, 131, 60, 0.2));
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-slate-800 antialiased font-sans"
+    x-data="{ activeSection: 'home' }"
+    @scroll.window="
+        const sections = ['projects', 'stack'];
+        const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (scrollPos < 300) { activeSection = 'home'; }
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && scrollPos >= (el.offsetTop - 200)) {
+                activeSection = id;
+            }
+        })
+    "
+    class="bg-white text-slate-800 antialiased font-sans"
+  >
+    <div
+      class="fixed inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNFMzgzM0MiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6bTIwIDIwaDIwdjIwSDIWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=')] pointer-events-none"
+    ></div>
+
+    <nav
+      class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="#"
+          class="text-2xl font-black text-slate-900 tracking-tighter transition group hover:text-[#E3833C]"
+        >
+          Hello<span
+            class="text-[#E3833C] transition group-hover:text-slate-900"
+            >Jonathan</span
+          ><span
+            class="text-sm font-mono text-slate-400 transition group-hover:text-[#E3833C] cursor-blink"
+            >_</span
+          >
+        </a>
+
+        <div
+          class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600"
+        >
+          <a
+            href="#projects"
+            :class="activeSection === 'projects' ? 'text-[#E3833C]' : 'hover:text-[#E3833C]'"
+            class="transition"
+            >Projects</a
+          >
+
+          <a
+            href="#stack"
+            :class="activeSection === 'stack' ? 'text-[#E3833C]' : 'hover:text-[#E3833C]'"
+            class="transition"
+            >Stack</a
+          >
+
+          <a
+            href="mailto:contact@hellojonathan.my.id"
+            class="bg-[#E3833C]/10 text-[#E3833C] border border-[#E3833C]/20 px-5 py-2 rounded-full hover:bg-[#E3833C] hover:text-white transition duration-300"
+          >
+            Let's Talk
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <header
+      class="relative max-w-7xl mx-auto px-6 min-h-screen flex items-center"
+    >
+      <div
+        class="flex flex-col md:flex-row items-center justify-stretch w-full gap-2"
+      >
+        <div class="w-full md:w-1/2 text-left z-10">
+          <h1
+            class="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-tight tracking-tighter"
+          >
+            Solutions<br />
+            <span class="text-[#E3833C] relative hand-underline"
+              >built for</span
+            >
+            <br />the way you work.
+          </h1>
+          <p class="text-xl text-slate-500 mb-10 leading-relaxed max-w-xl">
+            The software developer based in Indonesia, focusing on Laravel
+            ecosystems, home-server automation, and building clean, functional
+            apps.
+          </p>
+          <div class="flex flex-col md:flex-row gap-4">
+            <a
+              href="#projects"
+              class="bg-slate-900 text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-[#E3833C] transition shadow-lg shadow-slate-200 text-center"
+            >
+              Explore Projects
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full md:w-1/2 flex justify-end items-center">
+          <img
+            src="images/hero.svg"
+            alt="Hero Illustration"
+            class="w-full h-auto object-contain scale-80 md:scale-y-110 md:scale-x-125"
+          />
+        </div>
+      </div>
+    </header>
+
+    <section
+      id="projects"
+      class="relative max-w-7xl mx-auto px-6 py-24 border-t border-slate-100"
+    >
+      <h2
+        class="text-4xl font-extrabold text-slate-900 tracking-tight mb-20 text-center"
+      >
+        Featured Work
+      </h2>
+
+      <div class="space-y-32">
+        <div
+          class="flex flex-col md:flex-row items-center gap-12 md:gap-20 group"
+        >
+          <div class="w-full md:w-1/2">
+            <div
+              class="aspect-video bg-slate-50 rounded-3xl border border-slate-100 overflow-hidden group-hover:border-[#E3833C]/30 group-hover:shadow-2xl group-hover:shadow-[#E3833C]/10 transition-all duration-500"
+            >
+              <img
+                loading="lazy"
+                src="images/expense.webp"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+          <div class="w-full md:w-1/2 space-y-5">
+            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">
+              Expense Tracker
+            </h3>
+            <p class="text-slate-500 text-lg leading-relaxed">
+              A privacy-first financial tool to track transactions, recurring
+              payments, and saving goals. Self-hosted on Ubuntu server for total
+              data control.
+            </p>
+            <div class="flex gap-3 text-xs font-bold text-[#E3833C] pb-4">
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >Laravel</span
+              >
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >Livewire</span
+              >
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >Tailwind</span
+              >
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >SQLite</span
+              >
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase text-nowrap"
+                >Telegram API</span
+              >
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >Docker</span
+              >
+            </div>
+            <a
+              href="https://expense.hellojonathan.my.id"
+              class="inline-flex items-center gap-2 text-slate-900 font-bold border-b-2 border-[#E3833C] pb-1 hover:text-[#E3833C] transition"
+              >View Project Details <span>→</span></a
+            >
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20 group"
+        >
+          <div class="w-full md:w-1/2">
+            <div
+              class="aspect-video bg-slate-50 rounded-3xl border border-slate-100 overflow-hidden group-hover:border-[#E3833C]/30 group-hover:shadow-2xl group-hover:shadow-[#E3833C]/10 transition-all duration-500"
+            >
+              <img
+                loading="lazy"
+                src="images/project-2.webp"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+          <div class="w-full md:w-1/2 space-y-5">
+            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">
+              Auto-Backup Engine
+            </h3>
+            <p class="text-slate-500 text-lg leading-relaxed">
+              Daily redundancy script for SQLite databases. Automatically
+              encrypts and syncs data to Telegram and Google Drive using Rclone.
+            </p>
+            <div class="flex gap-3 text-xs font-bold text-[#E3833C] pb-4">
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >PHP</span
+              >
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >Rclone</span
+              >
+              <span
+                class="bg-[#E3833C]/5 px-3 py-1 rounded-md border border-[#E3833C]/10 uppercase"
+                >Telegram API</span
+              >
+            </div>
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 text-slate-900 font-bold border-b-2 border-[#E3833C] pb-1 hover:text-[#E3833C] transition"
+              >View Project Details <span>→</span></a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="stack"
+      class="relative max-w-7xl mx-auto px-6 py-24 border-t border-slate-100"
+    >
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+          Technical Stack
+        </h2>
+        <p class="text-slate-500 mt-2">
+          The tools and technologies I use to bring ideas to life.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <!-- Laravel -->
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#FB70A9] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              viewBox="-4 0 264 264"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              preserveAspectRatio="xMidYMid"
+              fill="#000000"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
+              <g id="SVGRepo_iconCarrier">
+                <g>
+                  <path
+                    d="M255.855641,59.619717 C255.950565,59.9710596 256,60.3333149 256,60.6972536 L256,117.265345 C256,118.743206 255.209409,120.108149 253.927418,120.843385 L206.448786,148.178786 L206.448786,202.359798 C206.448786,203.834322 205.665123,205.195421 204.386515,205.937838 L105.27893,262.990563 C105.05208,263.119455 104.804608,263.201946 104.557135,263.289593 C104.464333,263.320527 104.376687,263.377239 104.278729,263.403017 C103.585929,263.58546 102.857701,263.58546 102.164901,263.403017 C102.051476,263.372083 101.948363,263.310215 101.840093,263.26897 C101.613244,263.186479 101.376082,263.1143 101.159544,262.990563 L2.07258227,205.937838 C0.7913718,205.201819 0,203.837372 0,202.359798 L0,32.6555248 C0,32.2843161 0.0515567729,31.9234187 0.144358964,31.5728326 C0.175293028,31.454252 0.24747251,31.3459828 0.288717928,31.2274022 C0.366053087,31.0108638 0.438232569,30.7891697 0.55165747,30.5880982 C0.628992629,30.4540506 0.742417529,30.3457814 0.83521972,30.2220451 C0.953800298,30.0570635 1.06206952,29.8869261 1.20127281,29.7425672 C1.31985339,29.6239866 1.4745237,29.5363401 1.60857131,29.4332265 C1.75808595,29.3094903 1.89213356,29.1754427 2.06227091,29.0774848 L2.06742659,29.0774848 L51.6134853,0.551122364 C52.8901903,-0.183535768 54.4613221,-0.183535768 55.7380271,0.551122364 L105.284086,29.0774848 L105.294397,29.0774848 C105.459379,29.1805983 105.598582,29.3094903 105.748097,29.4280708 C105.882144,29.5311844 106.031659,29.6239866 106.15024,29.7374115 C106.294599,29.8869261 106.397712,30.0570635 106.521448,30.2220451 C106.609095,30.3457814 106.727676,30.4540506 106.799855,30.5880982 C106.918436,30.7943253 106.985459,31.0108638 107.06795,31.2274022 C107.109196,31.3459828 107.181375,31.454252 107.212309,31.5779883 C107.307234,31.9293308 107.355765,32.2915861 107.356668,32.6555248 L107.356668,138.651094 L148.643332,114.878266 L148.643332,60.6920979 C148.643332,60.3312005 148.694889,59.9651474 148.787691,59.619717 C148.823781,59.4959808 148.890804,59.3877116 148.93205,59.269131 C149.014541,59.0525925 149.08672,58.8308984 149.200145,58.629827 C149.27748,58.4957794 149.390905,58.3875102 149.478552,58.2637739 C149.602288,58.0987922 149.705401,57.9286549 149.84976,57.7842959 C149.968341,57.6657153 150.117856,57.5780688 150.251903,57.4749553 C150.406573,57.351219 150.540621,57.2171714 150.705603,57.1192136 L150.710758,57.1192136 L200.261973,28.5928511 C201.538395,27.8571345 203.110093,27.8571345 204.386515,28.5928511 L253.932573,57.1192136 C254.107866,57.2223271 254.241914,57.351219 254.396584,57.4697996 C254.525476,57.5729132 254.674991,57.6657153 254.793572,57.7791402 C254.93793,57.9286549 255.041044,58.0987922 255.16478,58.2637739 C255.257582,58.3875102 255.371007,58.4957794 255.443187,58.629827 C255.561767,58.8308984 255.628791,59.0525925 255.711282,59.269131 C255.757683,59.3877116 255.824707,59.4959808 255.855641,59.619717 Z M247.740605,114.878266 L247.740605,67.8378666 L230.402062,77.8192579 L206.448786,91.6106946 L206.448786,138.651094 L247.745761,114.878266 L247.740605,114.878266 Z M198.194546,199.97272 L198.194546,152.901386 L174.633101,166.357704 L107.351512,204.757188 L107.351512,252.27191 L198.194546,199.97272 Z M8.25939501,39.7961379 L8.25939501,199.97272 L99.0921175,252.266755 L99.0921175,204.762344 L51.6392637,177.906421 L51.6237967,177.89611 L51.603174,177.885798 C51.443348,177.792996 51.3093004,177.658949 51.1597857,177.545524 C51.0308938,177.44241 50.8813791,177.359919 50.7679542,177.246494 L50.7576429,177.231027 C50.6235953,177.102135 50.5307931,176.942309 50.4173682,176.79795 C50.3142546,176.658747 50.1905184,176.540167 50.1080276,176.395808 L50.1028719,176.380341 C50.0100697,176.22567 49.9533572,176.040066 49.8863334,175.864773 C49.8193096,175.710103 49.7316631,175.565744 49.6904177,175.400762 L49.6904177,175.395606 C49.6388609,175.19969 49.6285496,174.993463 49.6079269,174.792392 C49.5873041,174.637722 49.5460587,174.483051 49.5460587,174.328381 L49.5460587,174.31807 L49.5460587,63.5689658 L25.5979377,49.7723734 L8.25939501,39.8012935 L8.25939501,39.7961379 Z M53.6809119,8.89300821 L12.3994039,32.6555248 L53.6706006,56.4180414 L94.9469529,32.6503692 L53.6706006,8.89300821 L53.6809119,8.89300821 Z M75.1491521,157.19091 L99.0972731,143.404629 L99.0972731,39.7961379 L81.7587304,49.7775291 L57.8054537,63.5689658 L57.8054537,167.177457 L75.1491521,157.19091 Z M202.324244,36.934737 L161.047891,60.6972536 L202.324244,84.4597702 L243.59544,60.6920979 L202.324244,36.934737 Z M198.194546,91.6106946 L174.24127,77.8192579 L156.902727,67.8378666 L156.902727,114.878266 L180.850848,128.664547 L198.194546,138.651094 L198.194546,91.6106946 Z M103.216659,197.616575 L163.759778,163.052915 L194.023603,145.781396 L152.778185,122.034346 L105.289242,149.374903 L62.0073307,174.292291 L103.216659,197.616575 Z"
+                    fill="#FF2D20"
+                  ></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >Laravel</span
+          >
+        </div>
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#FB70A9] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              viewBox="0 -51 256 256"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              preserveAspectRatio="xMidYMid"
+              fill="#000000"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
+              <g id="SVGRepo_iconCarrier">
+                <defs>
+                  <linearGradient
+                    x1="-2.77777778%"
+                    y1="32%"
+                    x2="100%"
+                    y2="67.5555556%"
+                    id="linearGradient-1"
+                  >
+                    <stop stop-color="#2298BD" offset="0%"></stop>
+                    <stop stop-color="#0ED7B5" offset="100%"></stop>
+                  </linearGradient>
+                </defs>
+                <g>
+                  <path
+                    d="M128,-1.0658141e-14 C93.8666667,-1.0658141e-14 72.5333333,17.0666667 64,51.2 C76.8,34.1333333 91.7333333,27.7333333 108.8,32 C118.537481,34.4343704 125.497363,41.4985481 133.201067,49.3184 C145.750756,62.0567704 160.275437,76.8 192,76.8 C226.133333,76.8 247.466667,59.7333333 256,25.6 C243.2,42.6666667 228.266667,49.0666667 211.2,44.8 C201.462519,42.3656296 194.502637,35.3014519 186.798933,27.4816 C174.249244,14.7432296 159.724563,-1.0658141e-14 128,-1.0658141e-14 Z M64,76.8 C29.8666667,76.8 8.53333333,93.8666667 0,128 C12.8,110.933333 27.7333333,104.533333 44.8,108.8 C54.5374815,111.23437 61.497363,118.298548 69.2010667,126.1184 C81.7507556,138.85677 96.275437,153.6 128,153.6 C162.133333,153.6 183.466667,136.533333 192,102.4 C179.2,119.466667 164.266667,125.866667 147.2,121.6 C137.462519,119.16563 130.502637,112.101452 122.798933,104.2816 C110.249244,91.5432296 95.724563,76.8 64,76.8 Z"
+                    fill="url(#linearGradient-1)"
+                  ></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >Tailwind
+          </span>
+        </div>
+
+        <!-- Livewire -->
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#FB70A9] transition-transform duration-300 group-hover:scale-125"
+          >
+            <img
+              src="images/livewire.png"
+              alt="livewire logo"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >Livewire</span
+          >
+        </div>
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#41B883] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
+              <g id="SVGRepo_iconCarrier">
+                <path
+                  d="M2 4L16 28L30 4H24.5L16 18.5L7.5 4H2Z"
+                  fill="#41B883"
+                ></path>
+                <path
+                  d="M7.5 4L16 18.5L24.5 4H19.5L16.0653 10.0126L12.5 4H7.5Z"
+                  fill="#35495E"
+                ></path>
+              </g>
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >Vue.js</span
+          >
+        </div>
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#00758F] transition-transform duration-300 group-hover:scale-125"
+          >
+            <img src="images/mysql.webp" alt="" />
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >MySQL</span
+          >
+        </div>
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#003B57] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              viewBox="0 0 32 32"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              fill="#000000"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
+              <g id="SVGRepo_iconCarrier">
+                <defs>
+                  <linearGradient
+                    id="a"
+                    x1="-118.318"
+                    y1="45.638"
+                    x2="-116.751"
+                    y2="45.638"
+                    gradientTransform="matrix(0, 11.486, 11.486, 0, -510.889, 1363.307)"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#97d9f6"></stop>
+                    <stop offset="0.92" stop-color="#0f80cc"></stop>
+                    <stop offset="1" stop-color="#0f80cc"></stop>
+                  </linearGradient>
+                </defs>
+                <title>file_type_sqlite</title>
+                <path
+                  d="M23.192,3.242H5.623A2.147,2.147,0,0,0,3.482,5.383V24.759A2.147,2.147,0,0,0,5.623,26.9H17.195C17.063,21.142,19.03,9.968,23.192,3.242Z"
+                  style="fill: #0f80cc"
+                ></path>
+                <path
+                  d="M22.554,3.867H5.623A1.518,1.518,0,0,0,4.107,5.383V23.345a42.01,42.01,0,0,1,13.569-2.684A123.555,123.555,0,0,1,22.554,3.867Z"
+                  style="fill: url(#a)"
+                ></path>
+                <path
+                  d="M27.29,2.608c-1.2-1.073-2.66-.642-4.1.634-.213.19-.426.4-.638.625A25.4,25.4,0,0,0,17.1,15a10.178,10.178,0,0,1,.634,1.822c.036.14.069.272.1.384.062.265.1.437.1.437s-.022-.083-.113-.346l-.059-.17c-.01-.027-.023-.059-.038-.094-.16-.373-.6-1.16-.8-1.5-.167.493-.315.954-.438,1.371a12.131,12.131,0,0,1,.908,2.8s-.03-.115-.171-.515a19.037,19.037,0,0,0-.9-1.708,4.037,4.037,0,0,0-.264,1.724,6.009,6.009,0,0,1,.493,1.383c.334,1.283.566,2.846.566,2.846s.008.1.02.263a26.145,26.145,0,0,0,.065,3.205,11.362,11.362,0,0,0,.584,3.1l.18-.1a13.859,13.859,0,0,1-.478-4.628,35.269,35.269,0,0,1,1.938-9.688c2.01-5.308,4.8-9.568,7.35-11.6-2.326,2.1-5.474,8.9-6.417,11.418a45.656,45.656,0,0,0-2.254,8A6.211,6.211,0,0,1,21.39,20s1.233-1.521,2.674-3.693a26.206,26.206,0,0,0-2.755.733c-.7.294-.889.394-.889.394a23.939,23.939,0,0,1,4.215-2.007c2.676-4.215,5.592-10.2,2.656-12.824"
+                  style="fill: #003b57"
+                ></path>
+              </g>
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >SQLite</span
+          >
+        </div>
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#2496ED] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              viewBox="0 0 32 32"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="#000000"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
+              <g id="SVGRepo_iconCarrier">
+                <title>file_type_php3</title>
+                <path
+                  d="M7.6,13.791a2.352,2.352,0,0,1,1.745.483,1.916,1.916,0,0,1,.207,1.66,2.78,2.78,0,0,1-.918,1.748,3.375,3.375,0,0,1-2.07.529h-1.4L6.024,13.8ZM2,22.677H4.3l.545-2.8H6.812A7.049,7.049,0,0,0,8.956,19.6a4.06,4.06,0,0,0,1.53-.918A4.585,4.585,0,0,0,11.93,16.1a3.288,3.288,0,0,0-.55-2.922A3.671,3.671,0,0,0,8.47,12.129H4.057Z"
+                  style="fill: #8993be"
+                ></path>
+                <path
+                  d="M13.617,9.323H15.9l-.553,2.8h2.031a3.956,3.956,0,0,1,2.645.669,2.213,2.213,0,0,1,.436,2.167l-.954,4.909H17.195l.908-4.667a1.267,1.267,0,0,0-.114-1.086,1.6,1.6,0,0,0-1.144-.286H15.022l-1.175,6.044H11.559Z"
+                  style="fill: #8993be"
+                ></path>
+                <path
+                  d="M25.539,13.791a2.352,2.352,0,0,1,1.745.483,1.916,1.916,0,0,1,.207,1.66,2.78,2.78,0,0,1-.918,1.748,3.375,3.375,0,0,1-2.074.529H23.1l.858-4.416Zm-5.6,8.886h2.3l.545-2.8h1.968A7.049,7.049,0,0,0,26.9,19.6a4.06,4.06,0,0,0,1.53-.918A4.585,4.585,0,0,0,29.869,16.1a3.288,3.288,0,0,0-.55-2.922,3.671,3.671,0,0,0-2.909-1.046h-4.42Z"
+                  style="fill: #8993be"
+                ></path>
+              </g>
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >PHP</span
+          >
+        </div>
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#2496ED] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              class="h-12 w-12 text-red-600"
+              xmlns="http://www.w3.org/2000/svg"
+              version="1.1"
+              viewBox="0 0 440 550"
+            >
+              <path
+                fill="currentColor"
+                d="
+                    M 0.00 0.00
+                    L 150.06 0.00
+                    L 150.02 198.27
+                    A 0.57 0.57 0.0 0 0 150.58 198.84
+                    C 167.47 199.01 185.36 198.48 201.42 199.56
+                    Q 247.43 202.65 289.75 221.46
+                    Q 346.73 247.69 385.71 296.75
+                    Q 419.64 340.34 432.91 394.00
+                    L 437.71 417.50
+                    L 437.79 419.50
+                    Q 437.83 425.29 439.55 430.80
+                    L 440.00 442.31
+                    L 440.00 550.00
+                    L 290.19 550.00
+                    Q 289.89 505.03 289.98 460.07
+                    Q 290.01 447.06 289.06 440.12
+                    C 282.53 392.50 244.70 355.36 196.96 349.75
+                    C 183.01 348.11 165.77 348.98 150.50 349.05
+                    A 0.51 0.49 0.0 0 0 149.99 349.54
+                    L 149.94 550.00
+                    L 0.00 550.00
+                    L 0.00 0.00
+                    Z"
+              />
+              <path
+                fill="currentColor"
+                fill-opacity="0.718"
+                d="
+                    M 291.06 0.00
+                    L 440.00 0.00
+                    L 440.00 410.56
+                    L 439.71 412.50
+                    Q 438.01 415.34 438.46 418.75
+                    Q 438.21 413.29 437.71 417.50
+                    L 432.91 394.00
+                    L 434.02 395.06
+                    A 1.22 0.57 -76.8 0 1 434.21 395.98
+                    C 433.99 397.92 434.99 399.36 435.26 400.92
+                    Q 436.36 407.12 437.36 413.33
+                    A 0.51 0.39 84.6 0 0 437.75 413.75
+                    L 438.26 413.76
+                    A 0.82 0.48 -84.6 0 0 438.79 413.02
+                    Q 439.08 410.54 439.09 404.81
+                    Q 439.19 204.13 439.12 2.95
+                    A 1.69 1.69 0.0 0 0 437.43 1.26
+                    L 290.03 1.42
+                    Q 289.77 0.34 291.06 0.00
+                    Z"
+              />
+              <path
+                fill="currentColor"
+                fill-opacity="0.671"
+                d="
+                    M 432.91 394.00
+                    Q 419.64 340.34 385.71 296.75
+                    C 384.61 293.06 380.98 289.81 378.76 287.15
+                    C 359.29 263.80 331.94 242.48 303.53 227.45
+                    Q 295.45 223.17 290.31 220.80
+                    L 290.19 220.62
+                    A 0.76 0.65 31.6 0 1 290.06 220.22
+                    L 290.03 1.42
+                    L 437.43 1.26
+                    A 1.69 1.69 0.0 0 1 439.12 2.95
+                    Q 439.19 204.13 439.09 404.81
+                    Q 439.08 410.54 438.79 413.02
+                    A 0.82 0.48 -84.6 0 1 438.26 413.76
+                    L 437.75 413.75
+                    A 0.51 0.39 84.6 0 1 437.36 413.33
+                    Q 436.36 407.12 435.26 400.92
+                    C 434.99 399.36 433.99 397.92 434.21 395.98
+                    A 1.22 0.57 -76.8 0 0 434.02 395.06
+                    L 432.91 394.00
+                    Z"
+              />
+              <path
+                fill="currentColor"
+                fill-opacity="0.788"
+                d="
+                    M 385.71 296.75
+                    Q 346.73 247.69 289.75 221.46
+                    L 290.31 220.80
+                    Q 295.45 223.17 303.53 227.45
+                    C 331.94 242.48 359.29 263.80 378.76 287.15
+                    C 380.98 289.81 384.61 293.06 385.71 296.75
+                    Z"
+              />
+              <path
+                fill="currentColor"
+                fill-opacity="0.980"
+                d="
+                    M 439.71 412.50
+                    L 439.55 430.80
+                    Q 437.83 425.29 437.79 419.50
+                    Q 438.46 421.97 438.46 418.75
+                    Q 438.01 415.34 439.71 412.50
+                    Z"
+              />
+              <path
+                fill="currentColor"
+                fill-opacity="0.671"
+                d="
+                    M 438.46 418.75
+                    Q 438.46 421.97 437.79 419.50
+                    L 437.71 417.50
+                    Q 438.21 413.29 438.46 418.75
+                    Z"
+              />
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >Herd</span
+          >
+        </div>
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-14 h-auto mb-4 text-[#2496ED] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
+              <g id="SVGRepo_iconCarrier">
+                <path
+                  fill="#2396ED"
+                  d="M12.342 4.536l.15-.227.262.159.116.083c.28.216.869.768.996 1.684.223-.04.448-.06.673-.06.534 0 .893.124 1.097.227l.105.057.068.045.191.156-.066.2a2.044 2.044 0 01-.47.73c-.29.299-.8.652-1.609.698l-.178.005h-.148c-.37.977-.867 2.078-1.702 3.066a7.081 7.081 0 01-1.74 1.488 7.941 7.941 0 01-2.549.968c-.644.125-1.298.187-1.953.185-1.45 0-2.73-.288-3.517-.792-.703-.449-1.243-1.182-1.606-2.177a8.25 8.25 0 01-.461-2.83.516.516 0 01.432-.516l.068-.005h10.54l.092-.007.149-.016c.256-.034.646-.11.92-.27-.328-.543-.421-1.178-.268-1.854a3.3 3.3 0 01.3-.81l.108-.187zM2.89 5.784l.04.007a.127.127 0 01.077.082l.006.04v1.315l-.006.041a.127.127 0 01-.078.082l-.039.006H1.478a.124.124 0 01-.117-.088l-.007-.04V5.912l.007-.04a.127.127 0 01.078-.083l.039-.006H2.89zm1.947 0l.039.007a.127.127 0 01.078.082l.006.04v1.315l-.007.041a.127.127 0 01-.078.082l-.039.006H3.424a.125.125 0 01-.117-.088L3.3 7.23V5.913a.13.13 0 01.085-.123l.039-.007h1.413zm1.976 0l.039.007a.127.127 0 01.077.082l.007.04v1.315l-.007.041a.127.127 0 01-.078.082l-.039.006H5.4a.124.124 0 01-.117-.088l-.006-.04V5.912l.006-.04a.127.127 0 01.078-.083l.039-.006h1.413zm1.952 0l.039.007a.127.127 0 01.078.082l.007.04v1.315a.13.13 0 01-.085.123l-.04.006H7.353a.124.124 0 01-.117-.088l-.006-.04V5.912l.006-.04a.127.127 0 01.078-.083l.04-.006h1.412zm1.97 0l.039.007a.127.127 0 01.078.082l.006.04v1.315a.13.13 0 01-.085.123l-.039.006H9.322a.124.124 0 01-.117-.088l-.006-.04V5.912l.006-.04a.127.127 0 01.078-.083l.04-.006h1.411zM4.835 3.892l.04.007a.127.127 0 01.077.081l.007.041v1.315a.13.13 0 01-.085.123l-.039.007H3.424a.125.125 0 01-.117-.09l-.007-.04V4.021a.13.13 0 01.085-.122l.039-.007h1.412zm1.976 0l.04.007a.127.127 0 01.077.081l.007.041v1.315a.13.13 0 01-.085.123l-.039.007H5.4a.125.125 0 01-.117-.09l-.006-.04V4.021l.006-.04a.127.127 0 01.078-.082l.039-.007h1.412zm1.953 0c.054 0 .1.037.117.088l.007.041v1.315a.13.13 0 01-.085.123l-.04.007H7.353a.125.125 0 01-.117-.09l-.006-.04V4.021l.006-.04a.127.127 0 01.078-.082l.04-.007h1.412zm0-1.892c.054 0 .1.037.117.088l.007.04v1.316a.13.13 0 01-.085.123l-.04.006H7.353a.124.124 0 01-.117-.088l-.006-.04V2.128l.006-.04a.127.127 0 01.078-.082L7.353 2h1.412z"
+                ></path>
+              </g>
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >Docker</span
+          >
+        </div>
+
+        <div
+          class="flex flex-col items-center justify-center p-8 bg-slate-50 rounded-2xl border border-slate-100 transition-all duration-300 hover:border-slate-200 hover:bg-white hover:shadow-xl hover:shadow-slate-100 group"
+        >
+          <div
+            class="w-12 h-12 mb-4 text-[#E95420] transition-transform duration-300 group-hover:scale-125"
+          >
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></g>
+              <g id="SVGRepo_iconCarrier">
+                <path
+                  d="M30 16C30 23.728 23.735 30 16 30C8.265 30 2 23.728 2 16C2 8.265 8.265 2 16 2C23.735 2 30 8.265 30 16Z"
+                  fill="#E95420"
+                ></path>
+                <path
+                  d="M6.82154 14.1563C5.81185 14.1563 5 14.9865 5 16.0035C5 17.0205 5.81867 17.8507 6.82154 17.8507C7.82442 17.8507 8.64309 17.0205 8.64309 16.0035C8.64309 14.9795 7.82442 14.1563 6.82154 14.1563ZM19.8316 22.5482C18.9583 23.0602 18.665 24.1879 19.163 25.0734C19.6679 25.959 20.7799 26.2634 21.6531 25.7514C22.5264 25.2395 22.8197 24.1118 22.3217 23.2262C21.8101 22.3476 20.698 22.0432 19.8316 22.5482ZM10.7785 16.0035C10.7785 14.177 11.6722 12.565 13.0434 11.5896L11.7131 9.32725C10.1167 10.4065 8.93645 12.06 8.43842 13.9902C9.01149 14.4676 9.37989 15.194 9.37989 16.0035C9.37989 16.8129 9.01149 17.5393 8.43842 18.0167C8.92962 19.9469 10.1167 21.6004 11.7131 22.6797L13.0434 20.4174C11.6722 19.4419 10.7785 17.8299 10.7785 16.0035ZM16.0998 10.6071C18.8833 10.6071 21.1619 12.7657 21.4007 15.5261L24 15.4846C23.8704 13.4506 22.9971 11.6241 21.6463 10.282C20.9504 10.5449 20.1522 10.5034 19.4632 10.1021C18.7673 9.69393 18.3375 9.01593 18.2147 8.26875C17.5393 8.08195 16.8298 7.97817 16.0998 7.97817C14.8377 7.97817 13.6506 8.27566 12.5932 8.80838L13.8621 11.1053C14.5375 10.787 15.3016 10.6071 16.0998 10.6071ZM16.0998 21.3998C15.3016 21.3998 14.5375 21.2199 13.8553 20.9017L12.5864 23.1985C13.6438 23.7313 14.8377 24.0287 16.093 24.0287C16.823 24.0287 17.5325 23.925 18.2079 23.7382C18.3239 22.9979 18.7605 22.313 19.4564 21.9048C20.1454 21.4966 20.9504 21.462 21.6395 21.7249C22.9835 20.3828 23.8636 18.5563 23.9932 16.5223L21.3939 16.4808C21.1619 19.2343 18.8833 21.3998 16.0998 21.3998ZM19.8248 9.45178C20.698 9.96374 21.8101 9.65933 22.3149 8.77378C22.8197 7.88824 22.5196 6.76054 21.6463 6.24859C20.7731 5.73663 19.661 6.04104 19.1562 6.92659C18.6582 7.81213 18.9583 8.93983 19.8248 9.45178Z"
+                  fill="white"
+                ></path>
+              </g>
+            </svg>
+          </div>
+          <span class="font-bold text-slate-700 text-sm tracking-wide"
+            >Ubuntu</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-slate-50 border-t border-slate-100 pt-20 pb-10">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-12 mb-16">
+          <div class="space-y-4">
+            <div
+              href="#"
+              class="text-2xl font-black text-slate-900 tracking-tighter transition group hover:text-[#E3833C]"
+            >
+              Hello<span
+                class="text-[#E3833C] transition group-hover:text-slate-900"
+                >Jonathan</span
+              ><span
+                class="text-sm font-mono text-slate-400 transition group-hover:text-[#E3833C] cursor-blink"
+                >_</span
+              >
+            </div>
+            <p class="text-slate-500 leading-relaxed">
+              Software developer building personal infrastructure and useful web
+              applications from a home server in Indonesia.
+            </p>
+          </div>
+          <div class="md:ml-auto">
+            <h4
+              class="text-slate-900 font-bold mb-4 uppercase tracking-widest text-xs"
+            >
+              Navigation
+            </h4>
+            <ul class="space-y-2 text-slate-500 text-sm">
+              <li>
+                <a href="#" class="hover:text-[#E3833C] transition">Home</a>
+              </li>
+              <li>
+                <a href="#projects" class="hover:text-[#E3833C] transition"
+                  >Projects</a
+                >
+              </li>
+              <li>
+                <a
+                  href="mailto:contact@hellojonathan.my.id"
+                  class="hover:text-[#E3833C] transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="md:ml-auto">
+            <h4
+              class="text-slate-900 font-bold mb-4 uppercase tracking-widest text-xs"
+            >
+              Stay Connected
+            </h4>
+            <ul class="space-y-2 text-slate-500 text-sm">
+              <li>
+                <a href="#" class="hover:text-[#E3833C] transition">GitHub</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#E3833C] transition">LinkedIn</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#E3833C] transition"
+                  >Instagram</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold text-slate-400 uppercase tracking-widest"
+        >
+          <p>&copy; 2026 hellojonathan.my.id</p>
+          <p>Built with ❤️ & Hosted on Ubuntu Server</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

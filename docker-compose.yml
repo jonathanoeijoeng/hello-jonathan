@@ -1,0 +1,20 @@
+services:
+  # Web Server untuk Landing Page
+  hellojonathan-web:
+    image: nginx:alpine
+    container_name: hellojonathan-web
+    restart: unless-stopped
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./favicon.svg:/usr/share/nginx/html/favicon.svg:ro
+      - ./images:/usr/share/nginx/html/images:ro
+    # Port 8080 diakses secara internal oleh tunnel
+    expose:
+      - "80"
+
+  # Cloudflare Tunnel
+  hellojonathan-tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: hellojonathan-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token eyJhIjoiZGY4NTRiZGMxMDRhOWQ0MGFhMDUxZTdmMmQwOGE1ZWQiLCJ0IjoiYjFmNGFkYzgtNWE4Zi00NWYyLWE2YTEtNjk3OTIwMGVlZjcxIiwicyI6Ik5EQTFaR05qWkRjdE5EUmhOaTAwWmprM0xUaGtOemt0T1RsaE1EUmtZamRsTVRFMyJ9
